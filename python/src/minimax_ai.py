@@ -1,6 +1,14 @@
 import math
 
-from board import COLS, EMPTY, ROWS, check_win, is_board_full, is_valid_move, make_move
+from src.board import (
+    COLS,
+    EMPTY,
+    ROWS,
+    check_win,
+    is_board_full,
+    is_valid_move,
+    make_move,
+)
 
 
 def get_valid_columns(board):

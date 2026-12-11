@@ -1,4 +1,10 @@
-from board import (
+import os
+import sys
+
+# Ensure the parent `python/` directory is on sys.path when run directly
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from src.board import (
     COLS,
     EMPTY,
     ROWS,
@@ -8,7 +14,7 @@ from board import (
     is_valid_move,
     make_move,
 )
-from minimax_ai import get_best_move
+from src.minimax_ai import get_best_move
 
 
 def test_create_board():
@@ -22,19 +28,15 @@ def test_create_board():
 
 def test_valid_and_invalid_moves():
     board = create_board()
-    # Columns 0 to 6 should be valid on an empty board
     for c in range(COLS):
         assert is_valid_move(board, c) is True
 
-    # Out-of-range columns should be invalid
     assert is_valid_move(board, -1) is False
     assert is_valid_move(board, COLS) is False
 
-    # Fill column 0 completely (6 pieces)
     for _ in range(ROWS):
         assert make_move(board, 0, "X") is True
 
-    # Now column 0 should be full and invalid
     assert is_valid_move(board, 0) is False
     assert make_move(board, 0, "O") is False
 
@@ -43,8 +45,8 @@ def test_gravity_and_stacking():
     board = create_board()
     make_move(board, 3, "X")
     make_move(board, 3, "O")
-    assert board[ROWS - 1][3] == "X"  # Bottom row
-    assert board[ROWS - 2][3] == "O"  # One row above bottom
+    assert board[ROWS - 1][3] == "X"
+    assert board[ROWS - 2][3] == "O"
     assert board[ROWS - 3][3] == EMPTY
 
 
@@ -66,7 +68,6 @@ def test_vertical_win():
 
 def test_diagonal_down_right_win():
     board = create_board()
-    # Build a \ diagonal for X at (2,0), (3,1), (4,2), (5,3)
     for _ in range(3):
         make_move(board, 0, "O")
     make_move(board, 0, "X")
@@ -85,7 +86,6 @@ def test_diagonal_down_right_win():
 
 def test_diagonal_up_right_win():
     board = create_board()
-    # Build a / diagonal for X at (5,0), (4,1), (3,2), (2,3)
     make_move(board, 0, "X")
 
     make_move(board, 1, "O")
@@ -117,7 +117,6 @@ def test_board_full_draw():
 
 def test_ai_takes_winning_move():
     board = create_board()
-    # AI (O) already has 3 in a row at columns 0, 1, 2
     make_move(board, 0, "O")
     make_move(board, 1, "O")
     make_move(board, 2, "O")
@@ -128,7 +127,6 @@ def test_ai_takes_winning_move():
 
 def test_ai_blocks_human_win():
     board = create_board()
-    # Human (X) has 3 stacked vertically in column 4
     make_move(board, 4, "X")
     make_move(board, 4, "X")
     make_move(board, 4, "X")

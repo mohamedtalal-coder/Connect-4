@@ -1,6 +1,6 @@
 # Connect Four — Minimax & Alpha-Beta Pruning
 
-A **Connect Four** implementation featuring **Human vs Human** and **Human vs AI** modes powered by the **Minimax algorithm with Alpha-Beta Pruning**, available as both a Python CLI and a Next.js web application.
+A **Connect Four** implementation featuring **Human vs Human** and **Human vs AI** modes powered by the **Minimax algorithm with Alpha-Beta Pruning**, organized as two standalone projects: a **Python CLI** (`python/`) and a **Next.js web application** (`website/`).
 
 ## Features
 
@@ -19,15 +19,20 @@ A **Connect Four** implementation featuring **Human vs Human** and **Human vs AI
 
 ```text
 .
-├── main.py              # Terminal interface and game loop
-├── board.py             # 6×7 board state, gravity drop, win & draw detection
-├── minimax_ai.py        # Minimax search with Alpha-Beta pruning and heuristic scoring
-├── test_game.py         # Unit tests for board logic and AI decisions
-└── website/             # Next.js (App Router) frontend application
+├── python/                  # Python CLI project
+│   ├── main.py              # Terminal interface and game loop
+│   ├── src/
+│   │   ├── __init__.py
+│   │   ├── board.py         # 6×7 board state, gravity drop, win & draw detection
+│   │   └── minimax_ai.py    # Minimax search with Alpha-Beta pruning & heuristic
+│   └── tests/
+│       ├── __init__.py
+│       └── test_game.py     # Unit tests for board logic and AI decisions
+└── website/                 # Next.js (App Router) frontend application
     └── src/
-        ├── app/         # Layout, global styles, and main page
-        ├── shared/      # Navbar, Footer, and shared config
-        └── features/    # Feature-based modules (hero, game, ai-explainer)
+        ├── app/             # Layout, global styles, and main page
+        ├── shared/          # Navbar, Footer, and shared config
+        └── features/        # Feature-based modules (hero, game, ai-explainer)
 ```
 
 ## Prerequisites
@@ -46,9 +51,10 @@ cd Connect-4
 
 ### 2. Run the Python Terminal Game
 
-From the root directory:
+Navigate to the `python` directory and run `main.py`:
 
 ```bash
+cd python
 python main.py
 ```
 
@@ -59,10 +65,11 @@ Follow the prompts to choose:
 
 ### 3. Run the Python Unit Tests
 
-From the root directory:
+From the `python` directory:
 
 ```bash
-python test_game.py
+cd python
+python tests/test_game.py
 ```
 
 Expected output:

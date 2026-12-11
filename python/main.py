@@ -1,4 +1,4 @@
-from board import (
+from src.board import (
     COLS,
     check_win,
     create_board,
@@ -7,7 +7,7 @@ from board import (
     make_move,
     print_board,
 )
-from minimax_ai import get_best_move
+from src.minimax_ai import get_best_move
 
 
 def choose_game_mode():
